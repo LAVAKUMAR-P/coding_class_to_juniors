@@ -1,0 +1,527 @@
+# JavaScript History
+
+## 1995 — JavaScript Was Created
+
+- JavaScript was created by **Brendan Eich** at **Netscape**.
+- It was developed in approximately **10 days**.
+- It was initially called **Mocha**.
+- Later renamed to **LiveScript**.
+- Finally renamed to **JavaScript**.
+
+## 1996 — JScript
+
+- Microsoft introduced its own JavaScript implementation called **JScript**.
+- It was included in **Internet Explorer**.
+
+## 1997 — ECMAScript
+
+- JavaScript was standardized by **ECMA International**.
+- The standardized language specification became known as **ECMAScript**.
+- The first version was **ECMAScript 1 (ES1)**.
+
+## 1999 — ECMAScript 3
+
+**ES3** introduced several important features:
+
+- Regular Expressions
+- `try...catch`
+- Better string handling
+- Improved language capabilities
+
+## 2005 — AJAX Era
+
+**AJAX (Asynchronous JavaScript and XML)** became popular.
+
+It allowed web applications to:
+
+- Send requests to servers without refreshing the entire page.
+- Update parts of a webpage dynamically.
+- Build more interactive web applications.
+
+JavaScript started becoming much more important for modern web development.
+
+## 2008 — Google Chrome V8
+
+Google introduced the **V8 JavaScript Engine** with Chrome.
+
+V8 significantly improved JavaScript performance by compiling JavaScript into machine code.
+
+## 2009 — Node.js
+
+**Ryan Dahl** created **Node.js** using Google's V8 engine.
+
+Before Node.js, JavaScript was mainly used inside browsers.
+
+Node.js allowed developers to run JavaScript on the **server side**.
+
+JavaScript could now be used for:
+
+- Frontend development
+- Backend development
+- APIs
+- Servers
+- Command-line tools
+
+## 2015 — ECMAScript 6 / ES6
+
+**ES6 (ECMAScript 2015)** was one of the biggest updates in JavaScript history.
+
+Important features included:
+
+- `let`
+- `const`
+- Arrow functions `=>`
+- Classes
+- Modules
+- Template literals
+- Destructuring
+- Default parameters
+- Rest and spread operators
+- Promises
+
+Example:
+
+```javascript
+const name = "JavaScript";
+
+const greet = () => {
+  console.log(`Hello ${name}`);
+};
+
+greet();
+```
+
+## 2016 — Present
+
+ECMAScript started receiving regular yearly updates.
+
+Modern JavaScript introduced features such as:
+
+- `async/await`
+- Optional chaining `?.`
+- Nullish coalescing `??`
+- Private class fields
+- New Array and Object methods
+- Improved asynchronous programming
+
+## JavaScript Today
+
+JavaScript is no longer just a browser scripting language.
+
+It is widely used for:
+
+- 🌐 Frontend Web Development
+- ⚙️ Backend Development
+- 📱 Mobile Applications
+- 🖥️ Desktop Applications
+- 🎮 Games
+- 🧪 Automation and Testing
+- 🛠️ Developer Tools
+
+## JavaScript vs ECMAScript
+
+**JavaScript** is the programming language developers use.
+
+**ECMAScript** is the official specification/standard that defines how the JavaScript language should work.
+
+### Simple Timeline
+
+```text
+1995  → JavaScript created
+1996  → Microsoft JScript
+1997  → ECMAScript standardization
+1999  → ES3
+2005  → AJAX becomes popular
+2008  → Google V8
+2009  → Node.js
+2015  → ES6 / ECMAScript 2015
+2016+ → Yearly ECMAScript updates
+Today → Full-stack and cross-platform ecosystem
+```
+
+
+# JavaScript Data Types
+
+JavaScript data types are mainly divided into **two categories**:
+
+1. Primitive Data Types
+2. Non-Primitive / Reference Data Types
+
+---
+
+## 1. Primitive Data Types
+
+JavaScript has **7 primitive data types**:
+
+- String
+- Number
+- BigInt
+- Boolean
+- Undefined
+- Null
+- Symbol
+
+Primitive values are **immutable**, meaning the value itself cannot be modified.
+
+### 1. String
+
+Used to represent textual data.
+
+```javascript
+let name = "Lavakumar";
+let city = 'Chennai';
+let message = `Hello ${name}`;
+```
+
+```javascript
+typeof name;
+// "string"
+```
+
+---
+
+### 2. Number
+
+JavaScript uses the `number` type for both integers and floating-point numbers.
+
+```javascript
+let age = 26;
+let salary = 90000;
+let price = 99.99;
+```
+
+```javascript
+typeof age;
+// "number"
+```
+
+Special number values include:
+
+```javascript
+let a = Infinity;
+let b = -Infinity;
+let c = NaN;
+```
+
+Interestingly:
+
+```javascript
+typeof NaN;
+// "number"
+```
+
+`NaN` means **Not-a-Number**, but its type is still `number`.
+
+---
+
+### 3. BigInt
+
+Used when an integer is too large to be represented safely using the normal `Number` type.
+
+```javascript
+let bigNumber = 123456789012345678901234567890n;
+```
+
+```javascript
+typeof bigNumber;
+// "bigint"
+```
+
+The `n` at the end represents a BigInt.
+
+Example:
+
+```javascript
+const max = Number.MAX_SAFE_INTEGER;
+
+console.log(max);
+// 9007199254740991
+```
+
+For integers beyond the safe integer range, `BigInt` can be used.
+
+---
+
+### 4. Boolean
+
+Represents a logical value.
+
+It can have only two values:
+
+```javascript
+true
+false
+```
+
+Example:
+
+```javascript
+let isLoggedIn = true;
+let isAdmin = false;
+```
+
+```javascript
+typeof isLoggedIn;
+// "boolean"
+```
+
+---
+
+### 5. Undefined
+
+A variable that has been declared but has not been assigned a value has the value `undefined`.
+
+```javascript
+let user;
+
+console.log(user);
+// undefined
+```
+
+```javascript
+typeof user;
+// "undefined"
+```
+
+---
+
+### 6. Null
+
+`null` represents an intentional absence of a value.
+
+```javascript
+let selectedUser = null;
+```
+
+One famous JavaScript behavior is:
+
+```javascript
+typeof null;
+// "object"
+```
+
+Even though `null` is a **primitive data type**, `typeof null` returns `"object"`.
+
+This is a historical JavaScript behavior.
+
+---
+
+### 7. Symbol
+
+`Symbol` is used to create **unique values/identifiers**.
+
+```javascript
+const id1 = Symbol("id");
+const id2 = Symbol("id");
+
+console.log(id1 === id2);
+// false
+```
+
+Even though both have the same description, every Symbol is unique.
+
+```javascript
+typeof id1;
+// "symbol"
+```
+
+---
+
+# 2. Non-Primitive / Reference Data Types
+
+Objects are the main non-primitive data type in JavaScript.
+
+Examples include:
+
+- Object
+- Array
+- Function
+- Date
+- Map
+- Set
+
+---
+
+## Object
+
+Objects store data using **key-value pairs**.
+
+```javascript
+const user = {
+  name: "Lavakumar",
+  age: 26,
+  role: "Software Engineer"
+};
+```
+
+```javascript
+typeof user;
+// "object"
+```
+
+---
+
+## Array
+
+Arrays are used to store multiple values.
+
+```javascript
+const technologies = [
+  "JavaScript",
+  "TypeScript",
+  "React"
+];
+```
+
+```javascript
+typeof technologies;
+// "object"
+```
+
+Arrays are technically objects in JavaScript.
+
+To check whether a value is an array:
+
+```javascript
+Array.isArray(technologies);
+// true
+```
+
+---
+
+## Function
+
+Functions are also objects internally, but `typeof` has special behavior for functions.
+
+```javascript
+function greet() {
+  console.log("Hello");
+}
+```
+
+```javascript
+typeof greet;
+// "function"
+```
+
+---
+
+# Primitive vs Reference Types
+
+## Primitive
+
+Primitive values are copied **by value**.
+
+```javascript
+let a = 10;
+let b = a;
+
+b = 20;
+
+console.log(a);
+// 10
+
+console.log(b);
+// 20
+```
+
+Changing `b` does not affect `a`.
+
+---
+
+## Reference Types
+
+For objects, variables hold references to objects.
+
+```javascript
+const user1 = {
+  name: "Kumar"
+};
+
+const user2 = user1;
+
+user2.name = "Lava";
+
+console.log(user1.name);
+// "Lava"
+```
+
+Both variables refer to the **same object**, so the mutation is visible through both references.
+
+---
+
+# typeof Examples
+
+```javascript
+typeof "Hello";       // "string"
+
+typeof 100;           // "number"
+
+typeof 100n;          // "bigint"
+
+typeof true;          // "boolean"
+
+typeof undefined;     // "undefined"
+
+typeof Symbol("id");  // "symbol"
+
+typeof null;          // "object"
+
+typeof {};            // "object"
+
+typeof [];            // "object"
+
+typeof function() {}; // "function"
+```
+
+---
+
+# Interview Question
+
+### How many primitive data types are there in JavaScript?
+
+There are **7 primitive data types**:
+
+```text
+String
+Number
+BigInt
+Boolean
+Undefined
+Null
+Symbol
+```
+
+A simple way to remember them:
+
+```text
+Primitive
+├── String
+├── Number
+├── BigInt
+├── Boolean
+├── Undefined
+├── Null
+└── Symbol
+
+Non-Primitive
+└── Object
+    ├── Array
+    ├── Function
+    ├── Date
+    ├── Map
+    └── Set
+```
+
+### Important Interview Points
+
+- JavaScript has **7 primitive data types**.
+- Objects are the main **reference type**.
+- Primitive values are **immutable**.
+- `typeof null` returns `"object"`.
+- `typeof []` returns `"object"`.
+- Use `Array.isArray()` to identify arrays.
+- `typeof function(){}` returns `"function"`.
+- `typeof NaN` returns `"number"`.
+- Every `Symbol()` creates a unique value.
+- `BigInt` is used for integers beyond the safe integer range of `Number`.
