@@ -3,8 +3,8 @@ function oddnum(n){
     for(let i=1;i<=n;i=i+2){
         console.log(i);
         count++;
-    }console.log(`Count of even numbers: ${count}`)
-} oddnum(20);
+    }return count;
+} console.log(`Count of even numbers: ${count} $oddnum(20)`);
 
 // map problem
 
@@ -28,3 +28,6 @@ console.log(female);
 
 let fem = company.filter((values => values.gender=='Female'));
 console.log(fem);
+
+let male = company.filter((values => values.gender=="Male"));
+console.log(male);
